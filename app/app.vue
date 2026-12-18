@@ -18,7 +18,7 @@ provide("isPaperClicked", isPaperClicked)
       </TresCanvas>
     </ClientOnly>
 
-    <NewBoard :is-visible="isBoardClicked" />
+    <Board :is-visible="isBoardClicked" />
   </div>
 </template>
 
