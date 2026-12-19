@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { GLTFModel } from '@tresjs/cientos'
 
-const highlighColor = [0.3, 0.8, 1.0]
+const highlighColor = [0.8, 1.0, 0.0]
 const { state: boardTexture, isLoading: boardLoaded } = useLoader(
     THREE.TextureLoader,
     '/assets/board.png'
@@ -23,11 +23,14 @@ watch(isBoardHovered, (value) => {
 
 const { state: paperTexture, isLoading: paperLoaded } = useLoader(
     THREE.TextureLoader,
-    '/assets/paper.png'
+    '/assets/resume.png'
 )
 const paperSize = 1.5
 const isPaperHovered = inject<Ref<Boolean>>("isPaperHovered")!
 const isPaperClicked = inject<Ref<Boolean>>("isPaperClicked")!
+const handlePaperClick = () => {
+    window.open('/assets/resume.pdf','_blank')
+}
 
 const paperUniforms = reactive({
     uTexture: { value: paperTexture },
@@ -56,6 +59,22 @@ const torchUniforms = reactive({
     uFps: { value: fps }
 })
 
+const { state: plaqueTexture, isLoading: plaqueLoading } = useLoader(
+    THREE.TextureLoader,
+    '/assets/nameplaque.png'
+)
+const isPlaqueHovered = inject<Ref<Boolean>>("isPlaqueHovered")!
+const isPlaqueClicked = inject<Ref<Boolean>>("isPlaqueClicked")!
+const plaqueUniforms = reactive({
+    uTexture: { value: plaqueTexture },
+    uHover: { value: 0 },
+    uColor: { value: highlighColor },
+    uThickness: { value: 64.0 }
+})
+watch(isPlaqueHovered, (value) => {
+    plaqueUniforms.uHover.value = value ? 1 : 0
+})
+    
 const vertShader = `
 varying vec2 vUv;
 
@@ -137,21 +156,30 @@ void main() {
 `
 
 const { onBeforeRender } = useLoop()
-let lightIntensity = ref(0)
 
 onBeforeRender(({ elapsed }) => {
-    lightIntensity.value = flicker(elapsed)
     torchUniforms.uTime.value = elapsed
 })
 
-const flicker = (elapsed: number): number => {
-    const intensity = 0.3
-
-    const noise = Math.sin(elapsed * 23) * intensity
-    const variation = Math.sin(elapsed * 37) * intensity / 2
-
-    return 3 + noise + variation
+const showHint = (event: KeyboardEvent) => {
+    if (event.key === 'Alt') {
+        isBoardHovered.value = true
+        isPaperHovered.value = true
+        isPlaqueHovered.value = true
+    }
+} 
+const hideHint = (event: KeyboardEvent) => {
+    if (event.key === 'Alt') {
+        isBoardHovered.value = false
+        isPaperHovered.value = false
+        isPlaqueHovered.value = false
+    }
 }
+onMounted(() => {
+    window.addEventListener("keydown", showHint)
+    window.addEventListener("keyup", hideHint)
+})
+
 </script>
 
 <template>
@@ -166,7 +194,7 @@ const flicker = (elapsed: number): number => {
     </TresGroup>
 
     <TresMesh @pointerenter="isBoardHovered = true" @pointerleave="isBoardHovered = false"
-        @pointerdown="isBoardClicked = !isBoardClicked" :position="[-9.98, 4, 2]" :rotation="[0, Math.PI / 2, 0]">
+        @pointerdown="isBoardClicked = !isBoardClicked" :position="[-9.98, 4, 3]" :rotation="[0, Math.PI / 2, 0]">
         <TresPlaneGeometry :args="[16 / 9 * boardSize, boardSize]" />
         <TresShaderMaterial v-if="boardTexture" :uniforms="boardUniforms" :vertex-shader="vertShader"
             :fragment-shader="edgeHighlightFragShader" :transparent="true" :side="THREE.DoubleSide"
@@ -174,23 +202,28 @@ const flicker = (elapsed: number): number => {
     </TresMesh>
 
     <TresMesh @pointerenter="isPaperHovered = true" @pointerleave="isPaperHovered = false"
-        @pointerdown="isPaperClicked = !isPaperClicked" :position="[-3, 2.11, -5.75]"
-        :rotation="[Math.PI / 2, Math.PI, 1.2]">
+        @pointerdown="isPaperClicked = !isPaperClicked; handlePaperClick()" :position="[1.5, 2.11, 1]"
+        :rotation="[Math.PI / 2, Math.PI, -1.8]">
         <TresPlaneGeometry :args="[866 / 1080 * paperSize, paperSize]" />
         <TresShaderMaterial v-if="paperTexture" :uniforms="paperUniforms" :vertex-shader="vertShader"
             :fragment-shader="edgeHighlightFragShader" :transparent="true" :side="THREE.DoubleSide"
             :depth-write="false" />
     </TresMesh>
 
+    <TresMesh @pointerenter="isPlaqueHovered = true" @pointerleave="isPlaqueHovered = false"
+        @pointerdown="isPlaqueClicked = !isPlaqueClicked" :position="[-9.98, 5, -6]"
+        :rotation="[0, Math.PI / 2, 0]">
+        <TresPlaneGeometry :args="[3, 3]" />
+        <TresShaderMaterial v-if="plaqueTexture" :uniforms="plaqueUniforms" :vertex-shader="vertShader"
+            :fragment-shader="edgeHighlightFragShader" :transparent="true" :side="THREE.DoubleSide"
+            :depth-write="false" />
+    </TresMesh>
+
     <TresMesh :position="[-9.98, 4, -4]" :rotation="[0, Math.PI / 2, 0]">
         <TresPlaneGeometry :args="[2, 2]" />
-        <!-- <TresMeshStandardMaterial v-if="torchTexture" :map="torchTexture" :transparent="true" /> -->
         <TresShaderMaterial v-if="torchTexture" :uniforms="torchUniforms" :vertex-shader="vertShader"
             :fragment-shader="torchFragShader" :transparent="true" :side="THREE.DoubleSide" :depth-write="false" />
     </TresMesh>
-
-    <TresAxesHelper />
-    <TresGridHelper />
 </template>
 
 <style lang="sass" scoped>

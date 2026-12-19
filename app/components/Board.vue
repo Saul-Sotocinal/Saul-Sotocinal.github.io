@@ -3,24 +3,31 @@ import boardBackground from "@@/public/assets/wood_texture.png"
 import boardSide from "@@/public/assets/board_side.png"
 
 const props = defineProps<{
-    isVisible: boolean
+    isVisible: boolean,
+    isFirefox: boolean
 }>()
 
 const isBoardClicked = inject<Ref<boolean>>("isBoardClicked")!
+const projectsStatus: [Ref<boolean>] = inject("projectsStatus")!
 
 const handleKeyPress = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') {
-    isBoardClicked.value = false
-  }
+    if (e.key === 'Escape') {
+        isBoardClicked.value = false
+        for (let i = 0; i < projectsStatus.length; i++) {
+            projectsStatus[i]!.value = false
+        }
+    }
 }
 
+const headerWidth = props.isFirefox ? '120%' : '100%'
+
 onMounted(() => {
-  window.addEventListener('keydown', handleKeyPress)
+    window.addEventListener('keydown', handleKeyPress)
 })
 </script>
 
 <template>
-    <div id="project-container" class="reveal" :class="{visible: isVisible}" title="Click to view Projects">
+    <div id="project-container" class="reveal" :class="{ visible: isVisible }" title="Click to view Projects">
         <div id="header">
             <img src="/assets/board_top.png">
             <h1>PROJECTS</h1>
@@ -28,95 +35,12 @@ onMounted(() => {
         <div id="board-content" :style="{ backgroundImage: `url(${boardBackground})` }">
             <div class="board-side" :style="{ backgroundImage: `url(${boardSide})` }"></div>
             <div class="content">
-                <p>
-                    <!-- Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti fuga esse ipsam fugiat corporis
-                    dolore
-                    quos eum ipsa, eveniet placeat amet voluptas eos magni necessitatibus, officia enim, est nobis nemo! -->
-                </p>
+                <ProjectPaper :index="0" :thumbnailSrc="'/assets/magica_thumbnail.png'"
+                    :paperSrc="'/assets/magica_paper.png'" />
+                <ProjectPaper :index="1" :thumbnailSrc="'/assets/mhbuilds_thumbnail.png'"
+                    :paperSrc="'/assets/mhbuilds_paper.png'" />
+                <ProjectPaper :index="2" :thumbnailSrc="'/assets/prawn_thumbnail.png'"
+                    :paperSrc="'/assets/prawn_paper.png'" />
             </div>
             <div class="board-side" :style="{ backgroundImage: `url(${boardSide})` }"></div>
         </div>
@@ -151,8 +75,14 @@ onMounted(() => {
             background-repeat: repeat-y
 
         .content
-            max-width: 85%
-            min-height: 63vh
+            display: flex
+            flex-direction: row
+            justify-content: space-evenly
+            align-items: center
+
+            width: 100%
+            height: 63vh
+            overflow: hidden
             margin-top: 5vh
             text-align: justify
             padding-bottom: 20px
@@ -170,7 +100,7 @@ onMounted(() => {
         justify-content: center
         align-items: center
         top: 3.2vh
-        width: 100%
+        width: v-bind(headerWidth)
 
         h1
             position: absolute
@@ -183,11 +113,13 @@ onMounted(() => {
             width: 120%
 
 .reveal
+    display: none
     opacity: 0
     transform: translateY(150vh)
     transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)
 
 .reveal.visible
+    display: block
     opacity: 1
     transform: translateY(0px)
 </style>

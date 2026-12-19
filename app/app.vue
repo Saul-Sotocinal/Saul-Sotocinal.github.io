@@ -3,11 +3,39 @@ const isBoardHovered = ref(false)
 const isBoardClicked = ref(false)
 const isPaperHovered = ref(false)
 const isPaperClicked = ref(false)
+const isPlaqueHovered = ref(false)
+const isPlaqueClicked = ref(false)
+
+const isProject1Clicked = ref(false)
+const isProject2Clicked = ref(false)
+const isProject3Clicked = ref(false)
+
+const isFirefox = ref(false)
 
 provide("isBoardHovered", isBoardHovered)
 provide("isBoardClicked", isBoardClicked)
 provide("isPaperHovered", isPaperHovered)
 provide("isPaperClicked", isPaperClicked)
+provide("isPlaqueHovered", isPlaqueHovered)
+provide("isPlaqueClicked", isPlaqueClicked)
+provide("projectsStatus", [isProject1Clicked, isProject2Clicked, isProject3Clicked])
+
+onMounted(() => {
+  let browserIsFirefox;
+
+  if (import.meta.client) {
+    const userAgent = navigator.userAgent
+
+    if (userAgent.includes('Firefox/'))
+      browserIsFirefox = true
+    else
+      browserIsFirefox = false
+  } else {
+    browserIsFirefox = false
+  }
+
+  isFirefox.value = browserIsFirefox
+})
 </script>
 
 <template>
@@ -18,7 +46,8 @@ provide("isPaperClicked", isPaperClicked)
       </TresCanvas>
     </ClientOnly>
 
-    <Board :is-visible="isBoardClicked" />
+    <Board :is-visible="isBoardClicked" :is-firefox="isFirefox" />
+    <p id="hint">Hold alt to view all clickable elements</p>
   </div>
 </template>
 
@@ -34,6 +63,7 @@ html, body, #__nuxt
   height: 100%
   padding: 0
   margin: 0
+  overflow: hidden
 
 body
 
@@ -42,6 +72,14 @@ body
     justify-content: center
     align-items: center
     height: 100%
+
+    #hint
+      position: absolute
+      top: -5px
+      left: 20px
+      color: white
+      opacity: 0.5
+      font-size: 1.5rem
 
 #container
   width: 85%
