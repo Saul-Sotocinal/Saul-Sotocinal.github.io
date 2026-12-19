@@ -47,7 +47,11 @@ onMounted(() => {
     </ClientOnly>
 
     <Board :is-visible="isBoardClicked" :is-firefox="isFirefox" />
-    <p id="hint">Hold alt to view all clickable elements</p>
+    <NamePlaque :is-visible="isPlaqueClicked" />
+    <div class="hint">
+      <p>Hold alt to view all clickable elements</p>
+      <p>Press escape to close elements</p>
+    </div>
   </div>
 </template>
 
@@ -73,13 +77,16 @@ body
     align-items: center
     height: 100%
 
-    #hint
+    .hint
       position: absolute
-      top: -5px
+      top: 10px
       left: 20px
       color: white
       opacity: 0.5
       font-size: 1.5rem
+
+      p
+        margin: 0px
 
 #container
   width: 85%

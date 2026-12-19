@@ -28,7 +28,6 @@ const handleClick = () => {
 const handleKeyPress = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
         if (projectsStatus.every((project) => project.value === false)) {
-            console.log('called 3')
             return
         }
 

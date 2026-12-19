@@ -4,23 +4,38 @@ const props = defineProps<{
     visible: boolean
 }>()
 
-let projectDescription = ref("")
+let projectName = ref("")
 
 if (props.paperSrc.includes("magica")) {
-    projectDescription.value = "magica"
+    projectName.value = 'magica'
 } else if (props.paperSrc.includes("mhbuilds")) {
-    projectDescription.value = "mhbuilds"
+    projectName.value = 'mhbuilds'
 } else {
-    projectDescription.value = "prawn"
+    projectName.value = 'prawn'
 }
 </script>
 
 <template>
     <div id="project-overview" :class="visible ? 'visible' : ''">
         <img :src="paperSrc">
-        <p>
-            {{ projectDescription }}
-        </p>
+        <div v-if="projectName === 'magica'">
+            <h1>Magica Project</h1>
+            <p>School project for a game dev class. Game made in Godot as a final project.</p>
+
+            <a target="_blank" href="https://github.com/Saul-Sotocinal/Project-Magica">GitHub Repository</a>
+        </div>
+        <div v-if="projectName === 'mhbuilds'">
+            <h1>Monster Hunter Builds</h1>
+            <p>School project for a App dev class. App allowing users to create builds for the game Monster Hunter World.</p>
+
+            <a target="_blank" href="https://github.com/Saul-Sotocinal/MHW-Builds">GitHub Repository</a>
+        </div>
+        <div v-if="projectName === 'prawn'">
+            <h1>Prawn</h1>
+            <p>In progress personal project. I needed an app that would allow me to tag my files to search through my art folders easier. Hosted on codeberg because I wanted to learn to use some GitHub alternatives.</p>
+
+            <a target="_blank" href="https://codeberg.org/Secret_FruityCat/Prawn">Codeberg Repository</a>
+        </div>
     </div>
 </template>
 
@@ -46,7 +61,7 @@ if (props.paperSrc.includes("magica")) {
         transform: translate(-50%, -50%)
         height: 100%
     
-    p
+    div
         position: relative
         padding: 20vw 12vw 0 12vw
         z-index: 12
